@@ -98,6 +98,7 @@ return {
         detached = vim.fn.has 'win32' == 0,
       },
     }
-    require('dap-python').setup '~/.virtualenvs/debugpy/bin/python'
+    local mason_debugpy = vim.fn.stdpath 'data' .. '/mason/packages/debugpy/venv/bin/python'
+    require('dap-python').setup(vim.uv.fs_stat(mason_debugpy) and mason_debugpy or '~/.virtualenvs/debugpy/bin/python')
   end,
 }
