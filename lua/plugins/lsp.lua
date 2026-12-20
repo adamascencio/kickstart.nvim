@@ -11,7 +11,7 @@ return {
       'mason-org/mason-lspconfig.nvim',
       'WhoIsSethDaniel/mason-tool-installer.nvim',
       { 'j-hui/fidget.nvim', opts = {} },
-      'hrsh7th/cmp-nvim-lsp',
+      'saghen/blink.cmp',
     },
     config = function()
       vim.api.nvim_create_autocmd('LspAttach', {
@@ -91,9 +91,9 @@ return {
         },
       }
 
-      -- Broadcast nvim-cmp capabilities to all LSP servers
+      -- Broadcast blink.cmp capabilities to all LSP servers
       vim.lsp.config('*', {
-        capabilities = require('cmp_nvim_lsp').default_capabilities(),
+        capabilities = require('blink.cmp').get_lsp_capabilities(),
       })
 
       -- Server-specific overrides live in `after/lsp/<server>.lua`
