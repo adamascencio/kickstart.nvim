@@ -20,12 +20,18 @@ return {
         return nil
       else
         return {
-          timeout_ms = 500,
+          timeout_ms = 2000,
           lsp_format = 'fallback',
         }
       end
     end,
+    formatters = {
+      golines = {
+        prepend_args = { '--max-len=100' },
+      },
+    },
     formatters_by_ft = {
+      go = { 'goimports', 'golines' },
       lua = { 'stylua' },
       python = { 'ruff_fix', 'ruff_format', 'ruff_organize_imports' },
       javascript = { 'prettierd', 'prettier', stop_after_first = true },

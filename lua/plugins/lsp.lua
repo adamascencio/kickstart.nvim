@@ -105,6 +105,8 @@ return {
         'stylua',
         'markdownlint',
         'prettierd',
+        'goimports',
+        'golines',
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
